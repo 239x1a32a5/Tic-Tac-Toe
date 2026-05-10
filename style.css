@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+    background:
+        radial-gradient(circle at top left, rgba(23, 161, 161, 0.28), transparent 34%),
+        linear-gradient(135deg, #f7fafc 0%, #dbeafe 48%, #fef3c7 100%);
+}
+
+.game-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+}
+
+.game-panel {
+    width: min(100%, 460px);
+    padding: 28px;
+    border: 1px solid rgba(23, 32, 51, 0.12);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 24px 70px rgba(23, 32, 51, 0.18);
+    text-align: center;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    color: #0f766e;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+}
+
+h1 {
+    margin: 0 0 20px;
+    font-size: 2.4rem;
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.score-card {
+    padding: 12px 8px;
+    border-radius: 8px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.score-card span {
+    display: block;
+    margin-bottom: 4px;
+    color: #64748b;
+    font-size: 0.82rem;
+}
+
+.score-card strong {
+    font-size: 1.5rem;
+}
+
+.status-text {
+    min-height: 28px;
+    margin: 0 0 18px;
+    color: #334155;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 8px;
+    background: #172033;
+    color: #ffffff;
+    font-size: clamp(2.6rem, 14vw, 4.7rem);
+    font-weight: 800;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.cell:hover {
+    transform: translateY(-2px);
+    background: #263653;
+    box-shadow: 0 10px 24px rgba(23, 32, 51, 0.22);
+}
+
+.cell:disabled {
+    cursor: not-allowed;
+}
+
+.cell.x {
+    color: #38bdf8;
+}
+
+.cell.o {
+    color: #f59e0b;
+}
+
+.cell.winning-cell {
+    background: #0f766e;
+    color: #ffffff;
+}
+
+.restart-button {
+    width: 100%;
+    min-height: 48px;
+    border: 0;
+    border-radius: 8px;
+    background: #0f766e;
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+
+.restart-button:hover {
+    transform: translateY(-1px);
+    background: #115e59;
+}
+
+@media (max-width: 420px) {
+    .game-panel {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .scoreboard {
+        gap: 8px;
+    }
+
+    .score-card span {
+        font-size: 0.72rem;
+    }
+}
